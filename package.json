@@ -9,6 +9,7 @@
     "build": "npm run prepare:next-public && next build",
     "start": "npm run prepare:next-public && next start --hostname 127.0.0.1 --port 4300",
     "clone:goshahousing": "node scripts/clone-goshahousing.mjs",
+    "harden:clone": "node scripts/harden-clone-html.mjs",
     "serve:clone": "node scripts/serve-clone.mjs",
     "verify:clone": "node scripts/verify-clone.mjs",
     "screenshots:capture": "node scripts/capture-screenshots.mjs"

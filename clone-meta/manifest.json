@@ -7,8 +7,6 @@
     "assets.squarespace.com",
     "images.squarespace-cdn.com",
     "definitions.sqspcdn.com",
-    "use.typekit.net",
-    "p.typekit.net",
     "fonts.googleapis.com",
     "fonts.gstatic.com"
   ],
@@ -52,14 +50,6 @@
       "status": 200,
       "out": "search/index.html",
       "bytes": 96179
-    },
-    {
-      "route": "/cart",
-      "sourceUrl": "https://www.goshahousing.com/cart",
-      "finalUrl": "https://www.goshahousing.com/cart",
-      "status": 200,
-      "out": "cart/index.html",
-      "bytes": 96333
     },
     {
       "route": "/404",

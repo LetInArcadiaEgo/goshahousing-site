@@ -14,6 +14,119 @@
     return (value || '').replace(/\s+/g, ' ').trim();
   }
 
+  function toAbsoluteUrl(value) {
+    if (!value) {
+      return null;
+    }
+
+    try {
+      return new URL(String(value), window.location.origin);
+    } catch {
+      return null;
+    }
+  }
+
+  function isExternalUrl(value) {
+    const parsed = toAbsoluteUrl(value);
+    if (!parsed) {
+      return false;
+    }
+    return parsed.origin !== window.location.origin;
+  }
+
+  function installNetworkGuards() {
+    window.Static = window.Static || {};
+
+    if (typeof window.Typekit === 'undefined') {
+      window.Typekit = { load: () => {} };
+    }
+
+    if (typeof window.grecaptcha === 'undefined') {
+      const grecaptchaStub = {
+        ready: (callback) => {
+          if (typeof callback === 'function') {
+            callback();
+          }
+        },
+        execute: () => Promise.resolve('local-disabled')
+      };
+
+      grecaptchaStub.enterprise = {
+        ready: grecaptchaStub.ready,
+        execute: grecaptchaStub.execute
+      };
+
+      window.grecaptcha = grecaptchaStub;
+    }
+
+    if (typeof window.fetch === 'function') {
+      const nativeFetch = window.fetch.bind(window);
+      window.fetch = (resource, init) => {
+        const url = typeof resource === 'string' ? resource : resource && resource.url;
+        if (isExternalUrl(url)) {
+          return Promise.resolve(new Response('', { status: 204, statusText: 'Blocked in local clone' }));
+        }
+        return nativeFetch(resource, init);
+      };
+    }
+
+    if (typeof window.XMLHttpRequest === 'function') {
+      const nativeOpen = window.XMLHttpRequest.prototype.open;
+      window.XMLHttpRequest.prototype.open = function patchedOpen(method, url, ...rest) {
+        if (isExternalUrl(url)) {
+          return nativeOpen.call(this, method, '/404?blocked=1', ...rest);
+        }
+        return nativeOpen.call(this, method, url, ...rest);
+      };
+    }
+
+    if (navigator && typeof navigator.sendBeacon === 'function') {
+      const nativeSendBeacon = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = (url, data) => {
+        if (isExternalUrl(url)) {
+          return true;
+        }
+        return nativeSendBeacon(url, data);
+      };
+    }
+
+    if (typeof window.WebSocket === 'function') {
+      const NativeWebSocket = window.WebSocket;
+      const WrappedWebSocket = function wrappedWebSocket(url, protocols) {
+        if (isExternalUrl(url)) {
+          throw new Error('Blocked external WebSocket in local clone');
+        }
+
+        if (typeof protocols === 'undefined') {
+          return new NativeWebSocket(url);
+        }
+
+        return new NativeWebSocket(url, protocols);
+      };
+
+      WrappedWebSocket.prototype = NativeWebSocket.prototype;
+      window.WebSocket = WrappedWebSocket;
+    }
+
+    if (typeof window.EventSource === 'function') {
+      const NativeEventSource = window.EventSource;
+      const WrappedEventSource = function wrappedEventSource(url, config) {
+        if (isExternalUrl(url)) {
+          throw new Error('Blocked external EventSource in local clone');
+        }
+
+        if (typeof config === 'undefined') {
+          return new NativeEventSource(url);
+        }
+
+        return new NativeEventSource(url, config);
+      };
+
+      WrappedEventSource.prototype = NativeEventSource.prototype;
+      window.EventSource = WrappedEventSource;
+    }
+  }
+
   function injectLayoutStyles() {
     if (document.getElementById(STYLE_ID)) {
       return;
@@ -127,6 +240,93 @@
           font-size: clamp(0.94rem, 1.7vw, 1rem);
           line-height: 1.6 !important;
         }
+      }
+
+      .header-menu {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+      }
+
+      body.local-menu-open {
+        overflow: hidden;
+      }
+
+      body.local-menu-open .header-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .local-contact-form {
+        display: grid;
+        gap: 12px;
+        max-width: 620px;
+      }
+
+      .local-contact-form label {
+        display: grid;
+        gap: 6px;
+        font-size: 0.92rem;
+      }
+
+      .local-contact-form input,
+      .local-contact-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(0, 0, 0, 0.24);
+        border-radius: 6px;
+        padding: 11px 12px;
+        font: inherit;
+        background: #fff;
+        color: #111;
+      }
+
+      .local-contact-form textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .local-contact-form button {
+        width: fit-content;
+        border: 0;
+        border-radius: 6px;
+        background: #111;
+        color: #fff;
+        padding: 10px 18px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .local-clone-form-message {
+        margin-top: 12px;
+        font-weight: 600;
+      }
+
+      .local-search-form {
+        display: flex;
+        gap: 10px;
+        max-width: 560px;
+      }
+
+      .local-search-form input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid rgba(0, 0, 0, 0.24);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font: inherit;
+      }
+
+      .local-search-form button {
+        border: 0;
+        border-radius: 6px;
+        background: #111;
+        color: #fff;
+        padding: 10px 14px;
+        font: inherit;
+        cursor: pointer;
       }
 
       /* Team page: card-based layout with balanced spacing */
@@ -249,35 +449,153 @@
     document.head.appendChild(style);
   }
 
+  function setupMenuToggle() {
+    const menu = document.querySelector('.header-menu');
+    const buttons = Array.from(document.querySelectorAll('.header-burger-btn'));
+
+    if (!menu || buttons.length === 0) {
+      return;
+    }
+
+    const setOpen = (open) => {
+      document.body.classList.toggle('local-menu-open', open);
+      buttons.forEach((button) => {
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    };
+
+    setOpen(false);
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        setOpen(!document.body.classList.contains('local-menu-open'));
+      });
+    });
+
+    menu.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[href]')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  }
+
+  function setupCartDeprecation() {
+    const cartLinks = document.querySelectorAll('a[href="/cart"], a[href="/cart/"]');
+    cartLinks.forEach((link) => {
+      link.setAttribute('href', '/404');
+      link.setAttribute('data-local-cart-disabled', 'true');
+      link.setAttribute('aria-disabled', 'true');
+    });
+
+    const floatingCart = document.getElementById('floatingCart');
+    if (floatingCart) {
+      floatingCart.remove();
+    }
+
+    if (path === '/cart') {
+      window.location.replace('/404');
+    }
+  }
+
+  function buildLocalContactForm() {
+    const form = document.createElement('form');
+    form.className = 'local-contact-form';
+    form.setAttribute('data-local-contact-form', 'true');
+    form.noValidate = true;
+    form.innerHTML = `
+      <label>Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" autocomplete="tel">
+      </label>
+      <label>Message
+        <textarea name="message"></textarea>
+      </label>
+      <button type="submit">Submit</button>
+    `;
+    return form;
+  }
+
   function setupContactStub() {
     if (path !== '/contact') {
       return;
     }
 
-    const form = document.querySelector('form');
-    if (!form) {
+    const wrapper = document.querySelector('.form-wrapper') || document.querySelector('[data-sqsp-block="form"] .sqs-block-content');
+    if (!wrapper) {
       return;
     }
+
+    let form = wrapper.querySelector('form');
+    if (!form) {
+      form = buildLocalContactForm();
+      wrapper.innerHTML = '';
+      wrapper.appendChild(form);
+    }
+
+    if (form.hasAttribute('data-local-submit-bound')) {
+      return;
+    }
+
+    form.setAttribute('data-local-submit-bound', 'true');
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
-      let banner = document.querySelector('[data-local-clone-form-message]');
+      let banner = wrapper.querySelector('[data-local-clone-form-message]');
       if (!banner) {
         banner = document.createElement('div');
         banner.setAttribute('data-local-clone-form-message', 'true');
-        banner.textContent = 'Thank you!';
-        banner.style.marginTop = '16px';
-        banner.style.fontWeight = '600';
-        form.parentElement?.appendChild(banner);
+        banner.className = 'local-clone-form-message';
+        wrapper.appendChild(banner);
       }
+
+      banner.textContent = 'Thank you! Your message was captured locally.';
+      form.reset();
     });
+  }
+
+  function ensureSearchForm() {
+    const searchInputContainer = document.querySelector('.sqs-search-page-input');
+    if (!searchInputContainer) {
+      return null;
+    }
+
+    let form = searchInputContainer.querySelector('form');
+    if (!form) {
+      form = document.createElement('form');
+      form.className = 'local-search-form';
+      form.setAttribute('role', 'search');
+      form.innerHTML = `
+        <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search">
+        <button type="submit">Search</button>
+      `;
+      searchInputContainer.innerHTML = '';
+      searchInputContainer.appendChild(form);
+    }
+
+    return form;
   }
 
   function setupSearchStub() {
     if (path !== '/search') {
       return;
     }
+
+    const form = ensureSearchForm();
+    const input = form && form.querySelector('.search-input');
 
     const renderEmpty = () => {
       const output = document.querySelector('.sqs-search-page-output');
@@ -295,23 +613,28 @@
 
       if (notice) {
         notice.classList.remove('hide');
-        notice.textContent = 'No results found';
+        notice.textContent = 'Search is disabled in this static clone. No results found.';
       }
     };
 
+    const query = new URLSearchParams(window.location.search).get('q') || '';
+    if (input && query) {
+      input.value = query;
+    }
+
     renderEmpty();
 
-    const form = document.querySelector('.sqs-search-page-input form') || document.querySelector('form');
-    const input = document.querySelector('.search-input') || document.querySelector('input[type="search"]');
-
-    if (form) {
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const query = input && input.value ? '?q=' + encodeURIComponent(input.value) : '';
-        window.history.replaceState({}, '', '/search' + query);
-        renderEmpty();
-      });
+    if (!form || form.hasAttribute('data-local-search-bound')) {
+      return;
     }
+
+    form.setAttribute('data-local-search-bound', 'true');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const nextQuery = input && input.value ? `?q=${encodeURIComponent(input.value)}` : '';
+      window.history.replaceState({}, '', `/search${nextQuery}`);
+      renderEmpty();
+    });
   }
 
   function splitNameAndRole(text) {
@@ -502,8 +825,12 @@
     footer.appendChild(accent);
   }
 
+  installNetworkGuards();
+
   onReady(() => {
     injectLayoutStyles();
+    setupMenuToggle();
+    setupCartDeprecation();
     setupContactStub();
     setupSearchStub();
     setupTeamCards();

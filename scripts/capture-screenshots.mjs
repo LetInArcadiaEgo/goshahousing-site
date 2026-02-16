@@ -10,7 +10,7 @@ const LOCAL_HOST = '127.0.0.1';
 const LOCAL_PORT = Number(process.env.CLONE_SCREENSHOT_PORT || 4300);
 const LOCAL_BASE = `http://${LOCAL_HOST}:${LOCAL_PORT}`;
 
-const ROUTES = ['/', '/about', '/our-team', '/contact', '/search', '/cart', '/404'];
+const ROUTES = ['/', '/about', '/our-team', '/contact', '/search', '/404'];
 
 const VIEWPORTS = [
   { name: 'mobile-375x667', width: 375, height: 667 },

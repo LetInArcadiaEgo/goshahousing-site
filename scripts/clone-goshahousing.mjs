@@ -2,6 +2,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { hardenCloneHtml } from './harden-clone-html.mjs';
 
 const BASE_URL = 'https://www.goshahousing.com';
 const BASE_HOST = new URL(BASE_URL).host;
@@ -12,7 +13,6 @@ const ROUTES = [
   { route: '/our-team', out: 'our-team/index.html' },
   { route: '/contact', out: 'contact/index.html' },
   { route: '/search', out: 'search/index.html' },
-  { route: '/cart', out: 'cart/index.html' },
   { route: '/404', out: '404/index.html' }
 ];
 
@@ -24,8 +24,6 @@ const ALLOWED_HOSTS = new Set([
   'assets.squarespace.com',
   'images.squarespace-cdn.com',
   'definitions.sqspcdn.com',
-  'use.typekit.net',
-  'p.typekit.net',
   'fonts.googleapis.com',
   'fonts.gstatic.com'
 ]);
@@ -318,91 +316,6 @@ function injectRuntimeScript(html) {
   return `${html}\n${scriptTag}\n`;
 }
 
-function runtimeScriptSource() {
-  return `(() => {
-  const path = window.location.pathname;
-
-  function onReady(fn) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', fn, { once: true });
-    } else {
-      fn();
-    }
-  }
-
-  function setupContactStub() {
-    if (path !== '/contact') {
-      return;
-    }
-
-    const form = document.querySelector('form');
-    if (!form) {
-      return;
-    }
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      let banner = document.querySelector('[data-local-clone-form-message]');
-      if (!banner) {
-        banner = document.createElement('div');
-        banner.setAttribute('data-local-clone-form-message', 'true');
-        banner.textContent = 'Thank you!';
-        banner.style.marginTop = '16px';
-        banner.style.fontWeight = '600';
-        form.parentElement?.appendChild(banner);
-      }
-    });
-  }
-
-  function setupSearchStub() {
-    if (path !== '/search') {
-      return;
-    }
-
-    const renderEmpty = () => {
-      const output = document.querySelector('.sqs-search-page-output');
-      const list = document.querySelector('.sqs-search-container-list');
-      const notice = document.querySelector('.sqs-search-page-notice');
-
-      if (output) {
-        output.classList.remove('hide');
-        output.style.opacity = '1';
-      }
-
-      if (list) {
-        list.innerHTML = '';
-      }
-
-      if (notice) {
-        notice.classList.remove('hide');
-        notice.textContent = 'No results found';
-      }
-    };
-
-    renderEmpty();
-
-    const form = document.querySelector('.sqs-search-page-input form') || document.querySelector('form');
-    const input = document.querySelector('.search-input') || document.querySelector('input[type="search"]');
-
-    if (form) {
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const query = input && input.value ? '?q=' + encodeURIComponent(input.value) : '';
-        window.history.replaceState({}, '', '/search' + query);
-        renderEmpty();
-      });
-    }
-  }
-
-  onReady(() => {
-    setupContactStub();
-    setupSearchStub();
-  });
-})();
-`;
-}
-
 async function writeTextFile(filePath, content) {
   await ensureDirForFile(filePath);
   await fs.writeFile(filePath, content);
@@ -470,10 +383,9 @@ async function main() {
     await fs.writeFile(absPath, rewrittenCss);
   }
 
-  await writeTextFile(path.join(META_DIR, 'runtime-overrides.js'), runtimeScriptSource());
-
   for (const routeSnapshot of routeSnapshots) {
     let html = rewriteWithPairs(routeSnapshot.html, replacementPairs);
+    html = hardenCloneHtml(html);
     html = injectRuntimeScript(html);
     await writeTextFile(path.join(ROOT, routeSnapshot.out), html);
   }

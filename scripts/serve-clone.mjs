@@ -13,7 +13,6 @@ const ROUTE_MAP = new Map([
   ['/our-team', { file: 'our-team/index.html', status: 200 }],
   ['/contact', { file: 'contact/index.html', status: 200 }],
   ['/search', { file: 'search/index.html', status: 200 }],
-  ['/cart', { file: 'cart/index.html', status: 200 }],
   ['/404', { file: '404/index.html', status: 404 }]
 ]);
 

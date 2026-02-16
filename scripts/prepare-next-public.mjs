@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 
 const DIR_MIRRORS = [
   { source: 'vendor', target: 'public/vendor' },
-  { source: 'clone-meta', target: 'public/clone-meta' }
+  { source: 'clone-meta', target: 'public/clone-meta', excludeTopLevel: ['raw'] }
 ];
 
 async function ensureSourceDirectory(relPath) {
@@ -21,13 +21,31 @@ async function ensureSourceDirectory(relPath) {
   }
 }
 
-async function mirrorDirectory(sourceRelPath, targetRelPath) {
+function shouldCopyEntry(sourceRoot, sourcePath, excludeTopLevel = []) {
+  if (excludeTopLevel.length === 0) {
+    return true;
+  }
+
+  const rel = path.relative(sourceRoot, sourcePath);
+  if (!rel) {
+    return true;
+  }
+
+  const [firstSegment] = rel.split(path.sep);
+  return !excludeTopLevel.includes(firstSegment);
+}
+
+async function mirrorDirectory(sourceRelPath, targetRelPath, excludeTopLevel = []) {
   const source = path.join(ROOT, sourceRelPath);
   const target = path.join(ROOT, targetRelPath);
 
   await fs.rm(target, { recursive: true, force: true });
   await fs.mkdir(path.dirname(target), { recursive: true });
-  await fs.cp(source, target, { recursive: true, force: true });
+  await fs.cp(source, target, {
+    recursive: true,
+    force: true,
+    filter: (sourcePath) => shouldCopyEntry(source, sourcePath, excludeTopLevel)
+  });
 }
 
 async function main() {
@@ -36,7 +54,7 @@ async function main() {
   }
 
   for (const mirror of DIR_MIRRORS) {
-    await mirrorDirectory(mirror.source, mirror.target);
+    await mirrorDirectory(mirror.source, mirror.target, mirror.excludeTopLevel ?? []);
     console.log(`Synced ${mirror.source} -> ${mirror.target}`);
   }
 }

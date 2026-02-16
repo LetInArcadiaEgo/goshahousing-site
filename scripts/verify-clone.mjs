@@ -10,7 +10,6 @@ const REQUIRED_FILES = [
   'our-team/index.html',
   'contact/index.html',
   'search/index.html',
-  'cart/index.html',
   '404/index.html',
   'clone-meta/manifest.json',
   'clone-meta/url-map.json',
@@ -24,9 +23,19 @@ const ROUTE_EXPECTATIONS = [
   { route: '/contact', status: 200 },
   { route: '/search', status: 200 },
   { route: '/search?q=test', status: 200 },
-  { route: '/cart', status: 200 },
+  { route: '/cart', status: 404 },
   { route: '/404', status: 404 },
   { route: '/__not-real__', status: 404 }
+];
+
+const BLOCKED_RUNTIME_TOKENS = [
+  'use.typekit.net',
+  'Typekit.load',
+  'https://fonts.gstatic.com',
+  'SQUARESPACE_ROLLUPS',
+  'data-name="static-context"',
+  'Static.SQUARESPACE_CONTEXT',
+  'site-bundle.'
 ];
 
 function fail(message) {
@@ -134,6 +143,16 @@ async function verifyLocalAssetRefs(pageRelPath) {
   }
 }
 
+async function verifyRuntimeDependencyMarkers(pageRelPath) {
+  const html = await fs.readFile(path.join(ROOT, pageRelPath), 'utf8');
+
+  for (const token of BLOCKED_RUNTIME_TOKENS) {
+    if (html.includes(token)) {
+      fail(`${pageRelPath} still contains blocked runtime dependency marker: ${token}`);
+    }
+  }
+}
+
 async function verifyContentAssertions() {
   const home = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
   const contact = await fs.readFile(path.join(ROOT, 'contact/index.html'), 'utf8');
@@ -147,6 +166,10 @@ async function verifyContentAssertions() {
 
   if (!home.includes('href="/contact"')) {
     fail('Homepage CTA does not link to /contact');
+  }
+
+  if (home.includes('href="/cart"') || home.includes('href="/cart/"')) {
+    fail('Homepage still links to deprecated /cart route');
   }
 
   const contactChecks = [
@@ -213,17 +236,29 @@ async function verifyManifest() {
   const manifestPath = path.join(ROOT, 'clone-meta/manifest.json');
   const raw = await fs.readFile(manifestPath, 'utf8');
   const manifest = JSON.parse(raw);
+  const expectedRoutes = ['/', '/about', '/our-team', '/contact', '/search', '/404'];
+  const manifestRoutes = Array.isArray(manifest.routes) ? manifest.routes.map((route) => route.route) : [];
 
   if (!manifest.capturedAt) {
     fail('Manifest missing capturedAt');
   }
 
-  if (!Array.isArray(manifest.routes) || manifest.routes.length < 7) {
+  if (!Array.isArray(manifest.routes) || manifest.routes.length < expectedRoutes.length) {
     fail('Manifest missing expected route records');
   }
 
   if (!Array.isArray(manifest.assets) || manifest.assets.length === 0) {
     fail('Manifest missing vendored assets');
+  }
+
+  for (const route of expectedRoutes) {
+    if (!manifestRoutes.includes(route)) {
+      fail(`Manifest missing expected route: ${route}`);
+    }
+  }
+
+  if (manifestRoutes.includes('/cart')) {
+    fail('Manifest still contains deprecated /cart route');
   }
 }
 
@@ -240,6 +275,7 @@ async function main() {
   const htmlPages = REQUIRED_FILES.filter((file) => file.endsWith('.html'));
   for (const page of htmlPages) {
     await verifyLocalAssetRefs(page);
+    await verifyRuntimeDependencyMarkers(page);
   }
 
   console.log('Verifying route statuses...');
