@@ -17,7 +17,7 @@ This repo serves the cloned pages in two ways:
   - `/404` -> `404/index.html`
 - Vendored assets under `vendor/`
 - Clone metadata under `clone-meta/` (`manifest.json`, `url-map.json`, raw snapshots)
-- Mirrored runtime assets for Next static serving under `public/vendor` and `public/clone-meta` (raw snapshots excluded)
+- Mirrored runtime assets for Next static serving under `public/vendor`, `public/clone-meta` (raw snapshots excluded), and `public/clone-html`
 
 ## Self-Hosting Guarantees
 
@@ -53,7 +53,7 @@ Open: `http://127.0.0.1:4300`
 - `npm run harden:clone`
   - Re-applies local hardening transforms to captured HTML (removes Squarespace runtime bootstrap hooks and deprecated cart links).
 - `npm run prepare:next-public`
-  - Copies `vendor -> public/vendor` and selected `clone-meta` files -> `public/clone-meta` (excluding `clone-meta/raw`).
+  - Copies `vendor -> public/vendor`, selected `clone-meta` files -> `public/clone-meta` (excluding `clone-meta/raw`), and captured route HTML -> `public/clone-html`.
 - `npm run serve:clone`
   - Runs standalone static clone server on `127.0.0.1:3000` (override with `HOST`/`PORT`).
 - `npm run verify:clone`
@@ -78,6 +78,7 @@ vendor/                   # Vendored external assets
 clone-meta/               # Clone manifests and raw source snapshots
 public/vendor/            # Next-served mirror of vendor/
 public/clone-meta/        # Next-served mirror of clone-meta/ (without raw snapshots)
+public/clone-html/        # Next-served mirror of captured route HTML
 index.html + route dirs/  # Captured route HTML files
 ```
 

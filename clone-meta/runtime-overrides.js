@@ -135,6 +135,32 @@
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = `
+      /* Keep header in normal flow so hero/first section content never hides behind it. */
+      #header {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+      }
+
+      #header .header-announcement-bar-wrapper {
+        padding-top: clamp(16px, 2.2vw, 30px) !important;
+        padding-bottom: clamp(16px, 2.2vw, 30px) !important;
+      }
+
+      /* Typekit families are partially unavailable in the static clone. Use local vendored Poppins consistently. */
+      :root {
+        --heading-font-font-family: "Poppins";
+        --heading-font-font-style: normal;
+        --heading-font-font-weight: 500;
+        --body-font-font-family: "Poppins";
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+        line-height: 1.2 !important;
+      }
+
       /* Footer: tighten layout but keep comfortable breathing room */
       #footer-sections .page-section {
         min-height: auto !important;

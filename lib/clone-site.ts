@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
+const HTML_SOURCE_ROOTS = [path.join(ROOT, 'public/clone-html'), ROOT];
 
 const ROUTE_MAP = new Map<string, { file: string; status: number }>([
   ['/', { file: 'index.html', status: 200 }],
@@ -13,6 +14,10 @@ const ROUTE_MAP = new Map<string, { file: string; status: number }>([
 ]);
 
 const htmlCache = new Map<string, Promise<string>>();
+
+function isEnoent(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
+}
 
 function normalizePathname(pathname: string): string {
   if (!pathname || pathname === '/') {
@@ -28,8 +33,23 @@ function resolveRoute(pathname: string): { file: string; status: number } {
 
 async function readHtmlFile(relPath: string): Promise<string> {
   if (!htmlCache.has(relPath)) {
-    const absolute = path.join(ROOT, relPath);
-    htmlCache.set(relPath, readFile(absolute, 'utf8'));
+    htmlCache.set(
+      relPath,
+      (async () => {
+        for (const sourceRoot of HTML_SOURCE_ROOTS) {
+          const absolute = path.join(sourceRoot, relPath);
+          try {
+            return await readFile(absolute, 'utf8');
+          } catch (error) {
+            if (!isEnoent(error)) {
+              throw error;
+            }
+          }
+        }
+
+        throw new Error(`Missing clone HTML file: ${relPath}`);
+      })()
+    );
   }
   return htmlCache.get(relPath)!;
 }
