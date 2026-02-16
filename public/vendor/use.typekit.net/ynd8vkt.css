@@ -1,0 +1,93 @@
+/*
+ * The Typekit service used to deliver this font or fonts for use on websites
+ * is provided by Adobe and is subject to these Terms of Use
+ * http://www.adobe.com/products/eulas/tou_typekit. For font license
+ * information, see the list below.
+ *
+ * acumin-pro-extra-condensed:
+ *   - http://typekit.com/eulas/00000000000000007735d417
+ * acumin-pro-wide:
+ *   - http://typekit.com/eulas/00000000000000007735d412
+ * adobe-clean:
+ *   - http://typekit.com/eulas/00000000000000007735dac8
+ *   - http://typekit.com/eulas/00000000000000007735dacd
+ *   - http://typekit.com/eulas/00000000000000007735dad8
+ *   - http://typekit.com/eulas/00000000000000007735dadb
+ *   - http://typekit.com/eulas/00000000000000007735dad9
+ *   - http://typekit.com/eulas/00000000000000007735dad6
+ * degular:
+ *   - http://typekit.com/eulas/00000000000000007735c87d
+ * source-code-pro:
+ *   - http://typekit.com/eulas/00000000000000007758ce1d
+ *
+ * © 2009-2026 Adobe Systems Incorporated. All Rights Reserved.
+ */
+/*{"last_published":"2025-10-15 15:50:06 UTC"}*/
+
+@import url("/vendor/p.typekit.net/p__q_eda77b9891.css");
+
+@font-face {
+font-family:"adobe-clean";
+src:url("/vendor/use.typekit.net/af/59b220/00000000000000007735dac8/31/l__q_e24934fad3.bin") format("woff2"),url("/vendor/use.typekit.net/af/59b220/00000000000000007735dac8/31/d__q_e24934fad3.bin") format("woff"),url("/vendor/use.typekit.net/af/59b220/00000000000000007735dac8/31/a__q_e24934fad3.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"adobe-clean";
+src:url("/vendor/use.typekit.net/af/597099/00000000000000007735dacd/31/l__q_34481f4002.bin") format("woff2"),url("/vendor/use.typekit.net/af/597099/00000000000000007735dacd/31/d__q_34481f4002.bin") format("woff"),url("/vendor/use.typekit.net/af/597099/00000000000000007735dacd/31/a__q_34481f4002.bin") format("opentype");
+font-display:swap;font-style:italic;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"adobe-clean";
+src:url("/vendor/use.typekit.net/af/55f17d/00000000000000007735dad8/31/l__q_f608c036e6.bin") format("woff2"),url("/vendor/use.typekit.net/af/55f17d/00000000000000007735dad8/31/d__q_f608c036e6.bin") format("woff"),url("/vendor/use.typekit.net/af/55f17d/00000000000000007735dad8/31/a__q_f608c036e6.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"adobe-clean";
+src:url("/vendor/use.typekit.net/af/354b11/00000000000000007735dadb/31/l__q_583a46a31b.bin") format("woff2"),url("/vendor/use.typekit.net/af/354b11/00000000000000007735dadb/31/d__q_583a46a31b.bin") format("woff"),url("/vendor/use.typekit.net/af/354b11/00000000000000007735dadb/31/a__q_583a46a31b.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"adobe-clean";
+src:url("/vendor/use.typekit.net/af/9e2f3a/00000000000000007735dad9/31/l__q_c7cb5b2ced.bin") format("woff2"),url("/vendor/use.typekit.net/af/9e2f3a/00000000000000007735dad9/31/d__q_c7cb5b2ced.bin") format("woff"),url("/vendor/use.typekit.net/af/9e2f3a/00000000000000007735dad9/31/a__q_c7cb5b2ced.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:900;font-stretch:normal;
+}
+
+@font-face {
+font-family:"adobe-clean";
+src:url("/vendor/use.typekit.net/af/d11205/00000000000000007735dad6/31/l__q_4e1007ee37.bin") format("woff2"),url("/vendor/use.typekit.net/af/d11205/00000000000000007735dad6/31/d__q_4e1007ee37.bin") format("woff"),url("/vendor/use.typekit.net/af/d11205/00000000000000007735dad6/31/a__q_4e1007ee37.bin") format("opentype");
+font-display:swap;font-style:italic;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"source-code-pro";
+src:url("/vendor/use.typekit.net/af/80f457/00000000000000007758ce1d/31/l__q_e24934fad3.bin") format("woff2"),url("/vendor/use.typekit.net/af/80f457/00000000000000007758ce1d/31/d__q_e24934fad3.bin") format("woff"),url("/vendor/use.typekit.net/af/80f457/00000000000000007758ce1d/31/a__q_e24934fad3.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"acumin-pro-extra-condensed";
+src:url("/vendor/use.typekit.net/af/f69d41/00000000000000007735d417/31/l__q_18c4de1413.bin") format("woff2"),url("/vendor/use.typekit.net/af/f69d41/00000000000000007735d417/31/d__q_18c4de1413.bin") format("woff"),url("/vendor/use.typekit.net/af/f69d41/00000000000000007735d417/31/a__q_18c4de1413.bin") format("opentype");
+font-display:swap;font-style:italic;font-weight:200;font-stretch:normal;
+}
+
+@font-face {
+font-family:"acumin-pro-wide";
+src:url("/vendor/use.typekit.net/af/33df8a/00000000000000007735d412/31/l__q_46913c3557.bin") format("woff2"),url("/vendor/use.typekit.net/af/33df8a/00000000000000007735d412/31/d__q_46913c3557.bin") format("woff"),url("/vendor/use.typekit.net/af/33df8a/00000000000000007735d412/31/a__q_46913c3557.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:800;font-stretch:normal;
+}
+
+@font-face {
+font-family:"degular";
+src:url("/vendor/use.typekit.net/af/31d582/00000000000000007735c87d/31/l__q_46913c3557.bin") format("woff2"),url("/vendor/use.typekit.net/af/31d582/00000000000000007735c87d/31/d__q_46913c3557.bin") format("woff"),url("/vendor/use.typekit.net/af/31d582/00000000000000007735c87d/31/a__q_46913c3557.bin") format("opentype");
+font-display:swap;font-style:normal;font-weight:800;font-stretch:normal;
+}
+
+.tk-adobe-clean { font-family: "adobe-clean",sans-serif; }
+.tk-source-code-pro { font-family: "source-code-pro",monospace; }
+.tk-acumin-pro-extra-condensed { font-family: "acumin-pro-extra-condensed",sans-serif; }
+.tk-acumin-pro-wide { font-family: "acumin-pro-wide",sans-serif; }
+.tk-degular { font-family: "degular",sans-serif; }

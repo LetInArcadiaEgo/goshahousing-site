@@ -1,0 +1,323 @@
+{
+  "createdAt": "2026-02-13T15:36:13.197Z",
+  "sourceBase": "https://www.goshahousing.com",
+  "cloneBase": "http://127.0.0.1:4300",
+  "routes": [
+    "/",
+    "/about",
+    "/our-team",
+    "/contact",
+    "/search",
+    "/cart",
+    "/404"
+  ],
+  "viewports": [
+    {
+      "name": "mobile-375x667",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "tablet-768x1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "desktop-1366x768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "name": "desktop-1920x1080",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "captures": [
+    {
+      "viewport": "mobile-375x667",
+      "route": "/",
+      "sourceUrl": "https://www.goshahousing.com/",
+      "cloneUrl": "http://127.0.0.1:4300/",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/home.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/home.png"
+    },
+    {
+      "viewport": "mobile-375x667",
+      "route": "/about",
+      "sourceUrl": "https://www.goshahousing.com/about",
+      "cloneUrl": "http://127.0.0.1:4300/about",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/about.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/about.png"
+    },
+    {
+      "viewport": "mobile-375x667",
+      "route": "/our-team",
+      "sourceUrl": "https://www.goshahousing.com/our-team",
+      "cloneUrl": "http://127.0.0.1:4300/our-team",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/our-team.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/our-team.png"
+    },
+    {
+      "viewport": "mobile-375x667",
+      "route": "/contact",
+      "sourceUrl": "https://www.goshahousing.com/contact",
+      "cloneUrl": "http://127.0.0.1:4300/contact",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/contact.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/contact.png"
+    },
+    {
+      "viewport": "mobile-375x667",
+      "route": "/search",
+      "sourceUrl": "https://www.goshahousing.com/search",
+      "cloneUrl": "http://127.0.0.1:4300/search",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/search.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/search.png"
+    },
+    {
+      "viewport": "mobile-375x667",
+      "route": "/cart",
+      "sourceUrl": "https://www.goshahousing.com/cart",
+      "cloneUrl": "http://127.0.0.1:4300/cart",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/cart.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/cart.png"
+    },
+    {
+      "viewport": "mobile-375x667",
+      "route": "/404",
+      "sourceUrl": "https://www.goshahousing.com/404",
+      "cloneUrl": "http://127.0.0.1:4300/404",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-375x667/404.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-375x667/404.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/",
+      "sourceUrl": "https://www.goshahousing.com/",
+      "cloneUrl": "http://127.0.0.1:4300/",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/home.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/home.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/about",
+      "sourceUrl": "https://www.goshahousing.com/about",
+      "cloneUrl": "http://127.0.0.1:4300/about",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/about.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/about.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/our-team",
+      "sourceUrl": "https://www.goshahousing.com/our-team",
+      "cloneUrl": "http://127.0.0.1:4300/our-team",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/our-team.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/our-team.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/contact",
+      "sourceUrl": "https://www.goshahousing.com/contact",
+      "cloneUrl": "http://127.0.0.1:4300/contact",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/contact.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/contact.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/search",
+      "sourceUrl": "https://www.goshahousing.com/search",
+      "cloneUrl": "http://127.0.0.1:4300/search",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/search.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/search.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/cart",
+      "sourceUrl": "https://www.goshahousing.com/cart",
+      "cloneUrl": "http://127.0.0.1:4300/cart",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/cart.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/cart.png"
+    },
+    {
+      "viewport": "mobile-390x844",
+      "route": "/404",
+      "sourceUrl": "https://www.goshahousing.com/404",
+      "cloneUrl": "http://127.0.0.1:4300/404",
+      "sourceFile": "screenshots/20260213-153245Z/source/mobile-390x844/404.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/mobile-390x844/404.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/",
+      "sourceUrl": "https://www.goshahousing.com/",
+      "cloneUrl": "http://127.0.0.1:4300/",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/home.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/home.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/about",
+      "sourceUrl": "https://www.goshahousing.com/about",
+      "cloneUrl": "http://127.0.0.1:4300/about",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/about.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/about.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/our-team",
+      "sourceUrl": "https://www.goshahousing.com/our-team",
+      "cloneUrl": "http://127.0.0.1:4300/our-team",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/our-team.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/our-team.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/contact",
+      "sourceUrl": "https://www.goshahousing.com/contact",
+      "cloneUrl": "http://127.0.0.1:4300/contact",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/contact.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/contact.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/search",
+      "sourceUrl": "https://www.goshahousing.com/search",
+      "cloneUrl": "http://127.0.0.1:4300/search",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/search.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/search.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/cart",
+      "sourceUrl": "https://www.goshahousing.com/cart",
+      "cloneUrl": "http://127.0.0.1:4300/cart",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/cart.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/cart.png"
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "route": "/404",
+      "sourceUrl": "https://www.goshahousing.com/404",
+      "cloneUrl": "http://127.0.0.1:4300/404",
+      "sourceFile": "screenshots/20260213-153245Z/source/tablet-768x1024/404.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/tablet-768x1024/404.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/",
+      "sourceUrl": "https://www.goshahousing.com/",
+      "cloneUrl": "http://127.0.0.1:4300/",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/home.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/home.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/about",
+      "sourceUrl": "https://www.goshahousing.com/about",
+      "cloneUrl": "http://127.0.0.1:4300/about",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/about.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/about.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/our-team",
+      "sourceUrl": "https://www.goshahousing.com/our-team",
+      "cloneUrl": "http://127.0.0.1:4300/our-team",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/our-team.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/our-team.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/contact",
+      "sourceUrl": "https://www.goshahousing.com/contact",
+      "cloneUrl": "http://127.0.0.1:4300/contact",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/contact.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/contact.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/search",
+      "sourceUrl": "https://www.goshahousing.com/search",
+      "cloneUrl": "http://127.0.0.1:4300/search",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/search.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/search.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/cart",
+      "sourceUrl": "https://www.goshahousing.com/cart",
+      "cloneUrl": "http://127.0.0.1:4300/cart",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/cart.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/cart.png"
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "route": "/404",
+      "sourceUrl": "https://www.goshahousing.com/404",
+      "cloneUrl": "http://127.0.0.1:4300/404",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1366x768/404.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1366x768/404.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/",
+      "sourceUrl": "https://www.goshahousing.com/",
+      "cloneUrl": "http://127.0.0.1:4300/",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/home.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/home.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/about",
+      "sourceUrl": "https://www.goshahousing.com/about",
+      "cloneUrl": "http://127.0.0.1:4300/about",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/about.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/about.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/our-team",
+      "sourceUrl": "https://www.goshahousing.com/our-team",
+      "cloneUrl": "http://127.0.0.1:4300/our-team",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/our-team.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/our-team.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/contact",
+      "sourceUrl": "https://www.goshahousing.com/contact",
+      "cloneUrl": "http://127.0.0.1:4300/contact",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/contact.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/contact.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/search",
+      "sourceUrl": "https://www.goshahousing.com/search",
+      "cloneUrl": "http://127.0.0.1:4300/search",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/search.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/search.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/cart",
+      "sourceUrl": "https://www.goshahousing.com/cart",
+      "cloneUrl": "http://127.0.0.1:4300/cart",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/cart.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/cart.png"
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "route": "/404",
+      "sourceUrl": "https://www.goshahousing.com/404",
+      "cloneUrl": "http://127.0.0.1:4300/404",
+      "sourceFile": "screenshots/20260213-153245Z/source/desktop-1920x1080/404.png",
+      "cloneFile": "screenshots/20260213-153245Z/clone/desktop-1920x1080/404.png"
+    }
+  ]
+}
