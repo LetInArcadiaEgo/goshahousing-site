@@ -15,7 +15,9 @@ export const CLONE_HTML_FILES = [
 ];
 
 const TYPEKIT_SCRIPT_RE =
-  /<script[^>]+src="\/vendor\/use\.typekit\.net\/[^"]+"[^>]*><\/script>\s*/gi;
+  /<script[^>]+src="(?:\/vendor\/|\/\/|https?:\/\/)(?:p\.|use\.)?typekit\.net\/[^"]+"[^>]*><\/script>\s*/gi;
+const TYPEKIT_PRECONNECT_RE =
+  /<link rel="preconnect" href="https:\/\/(?:p|use)\.typekit\.net"[^>]*>\s*/gi;
 const FONT_LOADING_SCRIPT_RE =
   /<script>\s*document\.documentElement\.classList\.add\('wf-loading'\)\s*<\/script>\s*/gi;
 const FONT_LOADING_STYLE_RE =
@@ -39,6 +41,7 @@ export function hardenCloneHtml(html) {
   let output = html;
 
   output = output.replace(TYPEKIT_SCRIPT_RE, '');
+  output = output.replace(TYPEKIT_PRECONNECT_RE, '');
   output = output.replace(FONT_LOADING_SCRIPT_RE, '');
   output = output.replace(FONT_LOADING_STYLE_RE, '');
   output = output.replace(FONT_GSTATIC_PRECONNECT_RE, '');
