@@ -4,26 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare:next-public": "node scripts/prepare-next-public.mjs",
-    "dev": "npm run prepare:next-public && next dev --hostname 127.0.0.1 --port 4300",
-    "build": "npm run prepare:next-public && next build",
-    "start": "npm run prepare:next-public && next start --hostname 127.0.0.1 --port 4300",
+    "dev": "node scripts/serve-clone.mjs",
+    "build": "node scripts/build-static.mjs",
+    "preview": "SERVE_ROOT=dist node scripts/serve-clone.mjs",
     "clone:goshahousing": "node scripts/clone-goshahousing.mjs",
     "harden:clone": "node scripts/harden-clone-html.mjs",
-    "serve:clone": "node scripts/serve-clone.mjs",
     "verify:clone": "node scripts/verify-clone.mjs",
     "screenshots:capture": "node scripts/capture-screenshots.mjs"
   },
   "devDependencies": {
     "playwright": "^1.58.2"
-  },
-  "dependencies": {
-    "@types/node": "^25.2.3",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "next": "^15.5.12",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "typescript": "^5.9.3"
   }
 }

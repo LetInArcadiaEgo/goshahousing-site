@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 
-const ROOT = process.cwd();
+const ROOT = path.resolve(process.cwd(), process.env.SERVE_ROOT || '.');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
 
